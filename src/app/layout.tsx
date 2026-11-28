@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description:
     "Un espacio para compartir la historia, las obras y los avances de la comunidad Avimapa.",
   icons: {
-    icon: sitePath("/media/identidad/avimapa.svg"),
+    icon: sitePath("/media/identidad/avimapa.jpeg"),
   },
 };
 
