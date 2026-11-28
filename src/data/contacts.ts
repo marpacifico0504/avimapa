@@ -9,7 +9,7 @@ const demoLabel = "Demo · reemplazar por el perfil oficial de Avimapa";
 
 // Los enlaces abren las páginas generales de las plataformas, no perfiles de Avimapa.
 export const socialChannels: SocialChannel[] = [
-  { id: "facebook", name: "Facebook", url: "https://www.facebook.com/", handle: demoLabel },
+  { id: "facebook", name: "Facebook", url: "https://www.facebook.com/profile.php?id=61597097515420", handle: "Avimapa" },
   { id: "instagram", name: "Instagram", url: "https://www.instagram.com/", handle: demoLabel },
   { id: "whatsapp", name: "WhatsApp", url: "https://www.whatsapp.com/", handle: demoLabel },
   { id: "tiktok", name: "TikTok", url: "https://www.tiktok.com/", handle: demoLabel },
