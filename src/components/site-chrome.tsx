@@ -14,9 +14,6 @@ export function Header() {
     <header className="site-header">
       <div className="site-header__inner">
         <Link className="brand" href="/" aria-label="Avimapa, inicio">
-          <span className="brand__mark" aria-hidden="true">
-            A
-          </span>
           <span className="brand__name">AVIMAPA</span>
         </Link>
         <nav className="main-nav" aria-label="Navegación principal">
@@ -40,9 +37,6 @@ export function Footer() {
       <div className="site-footer__main">
         <div>
           <Link className="brand brand--footer" href="/">
-            <span className="brand__mark" aria-hidden="true">
-              A
-            </span>
             <span className="brand__name">AVIMAPA</span>
           </Link>
           <p>{site.tagline}</p>
