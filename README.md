@@ -1,36 +1,55 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Avimapa
 
-## Getting Started
+Sitio comunitario estático construido con Next.js y TypeScript. Reúne la historia, las obras y los avances de Avimapa; los textos y medios actuales son referencias editables, no datos históricos confirmados.
 
-First, run the development server:
+## Requisitos
+
+- Node.js 22 LTS o superior.
+- npm.
+
+## Desarrollo local
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Abre `http://localhost:3000`. Antes de publicar, ejecuta:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run check
+npm run build
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+El sitio exportado queda en `out/`. No necesita servidor, base de datos ni servicios de pago para publicarse como sitio estático.
 
-## Learn More
+## Publicar en GitHub Pages
 
-To learn more about Next.js, take a look at the following resources:
+1. Sube este proyecto a un repositorio de GitHub.
+2. En el repositorio, abre **Settings → Pages** y selecciona **GitHub Actions** como fuente.
+3. Usa la rama `main`. El flujo `.github/workflows/deploy.yml` compila y publica el sitio en cada cambio.
+4. La primera publicación puede tardar unos minutos; GitHub mostrará la URL en la misma sección de Pages.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+La configuración genera HTML estático (`output: "export"` en `next.config.ts`) y ajusta automáticamente la ruta base al nombre del repositorio para GitHub Pages. Si el repositorio se llama `usuario.github.io` o se usa un dominio personalizado en la raíz, cambia `NEXT_PUBLIC_BASE_PATH` en el flujo de publicación a una cadena vacía.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Este sitio no usa funciones que requieran un servidor Next.js (API Routes, Server Actions ni optimización remota de imágenes). Todo contenido nuevo debe poder generarse durante la compilación.
 
-## Deploy on Vercel
+## Dónde mantener el contenido
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- `src/data/site.ts`: nombre, presentación, ubicación y datos generales.
+- `src/data/timeline.ts`: momentos ordenados del más antiguo al más reciente.
+- `src/data/projects.ts`: obras, iniciativas, periodo y estado.
+- `src/components/`: piezas visuales reutilizables; evita duplicar encabezado, tarjetas o marcos.
+- `src/app/`: páginas. Añade una carpeta con `page.tsx` para una nueva ruta estática.
+- `public/media/`: fotografías, ilustraciones y videos de la comunidad.
+- `docs/mantenimiento.md`: guía paso a paso para actualizar la cronología, proyectos y medios.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Los textos iniciales de la cronología y de las obras son marcadores editoriales. Confirma los hechos, las fechas, nombres y estados con la comunidad antes de publicar.
+
+## Agregar un momento a la historia
+
+Edita `src/data/timeline.ts` y añade un objeto con un `id` único, periodo, título, descripción y referencias al medio. Conserva la lista en orden cronológico ascendente. El componente de línea de tiempo se encarga de presentarlo; no es necesario modificar la página.
+
+## Licencia y privacidad
+
+Antes de subir una fotografía, grabación, nombre o dato de contacto, confirma que existe autorización para su publicación. No incluyas información personal sensible en los archivos del repositorio.
