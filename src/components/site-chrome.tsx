@@ -1,13 +1,19 @@
 import Link from "next/link";
+import { pageAvailability } from "@/data/pages";
 import { site } from "@/data/site";
 
 const navigation = [
-  { href: "/", label: "Inicio" },
-  { href: "/asentamiento/", label: "El asentamiento" },
-  { href: "/historia/", label: "Historia" },
-  { href: "/obras/", label: "Obras y progreso" },
-  { href: "/contacto/", label: "Contacto" },
+  { href: "/", label: "Inicio", enabled: true },
+  {
+    href: "/asentamiento/",
+    label: "El asentamiento",
+    enabled: pageAvailability.settlement,
+  },
+  { href: "/historia/", label: "Historia", enabled: pageAvailability.history },
+  { href: "/obras/", label: "Obras y progreso", enabled: pageAvailability.progress },
+  { href: "/contacto/", label: "Contacto", enabled: pageAvailability.contact },
 ];
+const visibleNavigation = navigation.filter((item) => item.enabled);
 
 export function Header() {
   return (
@@ -17,7 +23,7 @@ export function Header() {
           <span className="brand__name">AVIMAPA</span>
         </Link>
         <nav className="main-nav" aria-label="Navegación principal">
-          {navigation.map((item) => (
+          {visibleNavigation.map((item) => (
             <Link key={item.href} href={item.href}>
               {item.label}
             </Link>
@@ -43,10 +49,13 @@ export function Footer() {
         </div>
         <div className="site-footer__links">
           <span>Secciones</span>
-          <Link href="/asentamiento/">El asentamiento</Link>
-          <Link href="/historia/">Historia</Link>
-          <Link href="/obras/">Obras y progreso</Link>
-          <Link href="/contacto/">Contacto</Link>
+          {visibleNavigation
+            .filter((item) => item.href !== "/")
+            .map((item) => (
+              <Link href={item.href} key={item.href}>
+                {item.label}
+              </Link>
+            ))}
         </div>
       </div>
       <div className="site-footer__bottom">

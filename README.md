@@ -43,6 +43,7 @@ El sitio exportado queda en `out/`.
 ## Dónde editar el contenido
 
 - `src/data/pages.ts`: títulos e introducciones de cada página.
+- En el mismo archivo, cambia `pageAvailability` a `true` o `false` para mostrar u ocultar páginas. “Obras y progreso” está desactivada inicialmente; sus datos permanecen guardados.
 - `src/data/news.ts`: noticias, avisos y comunicados de la página principal.
 - `src/data/site.ts`: descripción general y ubicación de Avimapa.
 - `src/data/places.ts`: espacios, servicios y características del asentamiento.

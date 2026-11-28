@@ -1,3 +1,10 @@
+export const pageAvailability = {
+  settlement: true,
+  history: true,
+  progress: false,
+  contact: true,
+} as const;
+
 export const homePage = {
   eyebrow: "AVIMAPA · INFORMACIÓN COMUNITARIA",
   title: "Avimapa,",

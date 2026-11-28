@@ -84,6 +84,12 @@ Para un video, usa `kind: "video"`, `src` y un `title` descriptivo; puedes añad
 
 ## Diseño y nuevas páginas
 
+### Activar o desactivar páginas
+
+Edita `pageAvailability` en `src/data/pages.ts`. Cambia el valor de la sección correspondiente a `false` para quitarla de la navegación y mostrar una página no encontrada si se visita su ruta directamente. Para recuperarla, vuelve a cambiarlo a `true`; el contenido y sus datos se conservan.
+
+La página de inicio siempre está activa. “Obras y progreso” está desactivada inicialmente.
+
 La paleta se define como variables CSS al inicio de `src/app/globals.css`. Conserva estos valores oficiales:
 
 - Azul marino: `#123B70`.

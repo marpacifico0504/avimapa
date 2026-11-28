@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/page-intro";
 import { contactDetails, socialChannels } from "@/data/contacts";
-import { contactPage } from "@/data/pages";
+import { contactPage, pageAvailability } from "@/data/pages";
 
 export const metadata: Metadata = {
   title: "Contacto",
@@ -9,6 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function ContactPage() {
+  if (!pageAvailability.contact) notFound();
+
   const hasDirectContacts =
     contactDetails.email || contactDetails.phone || contactDetails.address;
 

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/page-intro";
 import { TimelineList } from "@/components/timeline-list";
-import { historyPage } from "@/data/pages";
+import { historyPage, pageAvailability } from "@/data/pages";
 import { timeline } from "@/data/timeline";
 
 export const metadata: Metadata = {
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function HistoryPage() {
+  if (!pageAvailability.history) notFound();
+
   return (
     <>
       <PageIntro {...historyPage} />

@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/page-intro";
 import { PlaceCard } from "@/components/place-card";
 import { SectionHeading } from "@/components/section-heading";
 import { places } from "@/data/places";
-import { settlementPage } from "@/data/pages";
+import { pageAvailability, settlementPage } from "@/data/pages";
 import { site } from "@/data/site";
 
 export const metadata: Metadata = {
@@ -12,6 +13,8 @@ export const metadata: Metadata = {
 };
 
 export default function SettlementPage() {
+  if (!pageAvailability.settlement) notFound();
+
   return (
     <>
       <PageIntro {...settlementPage} />

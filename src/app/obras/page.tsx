@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { PageIntro } from "@/components/page-intro";
 import { ProgressList } from "@/components/progress-list";
-import { progressPage } from "@/data/pages";
+import { pageAvailability, progressPage } from "@/data/pages";
 import { projects } from "@/data/projects";
 
 export const metadata: Metadata = {
@@ -10,6 +11,8 @@ export const metadata: Metadata = {
 };
 
 export default function ProjectsPage() {
+  if (!pageAvailability.progress) notFound();
+
   return (
     <>
       <PageIntro {...progressPage} />
