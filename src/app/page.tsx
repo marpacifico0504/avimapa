@@ -35,7 +35,7 @@ export default function HomePage() {
           <div className="home-intro__media">
             <MediaFrame
               label="Fotografía panorámica del asentamiento"
-              location="public/media/comunidad/portada.jpg"
+              location="public/media/comunidad/portada.png"
               width={1600}
               height={900}
               className="media-frame--hero"
