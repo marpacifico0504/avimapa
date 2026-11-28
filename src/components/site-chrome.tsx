@@ -3,9 +3,10 @@ import { site } from "@/data/site";
 
 const navigation = [
   { href: "/", label: "Inicio" },
+  { href: "/asentamiento/", label: "El asentamiento" },
   { href: "/historia/", label: "Historia" },
   { href: "/obras/", label: "Obras y progreso" },
-  { href: "/comunidad/", label: "Comunidad" },
+  { href: "/contacto/", label: "Contacto" },
 ];
 
 export function Header() {
@@ -25,8 +26,8 @@ export function Header() {
             </Link>
           ))}
         </nav>
-        <Link className="header-cta" href="/comunidad/">
-          Súmate <span aria-hidden="true">↗</span>
+        <Link className="header-cta" href="/asentamiento/">
+          Conócenos <span aria-hidden="true">→</span>
         </Link>
       </div>
     </header>
@@ -47,19 +48,16 @@ export function Footer() {
           <p>{site.tagline}</p>
         </div>
         <div className="site-footer__links">
-          <span>Explora</span>
-          <Link href="/historia/">Nuestra historia</Link>
+          <span>Secciones</span>
+          <Link href="/asentamiento/">El asentamiento</Link>
+          <Link href="/historia/">Historia</Link>
           <Link href="/obras/">Obras y progreso</Link>
-          <Link href="/comunidad/">Comunidad</Link>
-        </div>
-        <div className="site-footer__note">
-          <span>HECHO EN COMUNIDAD</span>
-          <p>Un lugar para recordar lo que fuimos y compartir lo que seremos.</p>
+          <Link href="/contacto/">Contacto</Link>
         </div>
       </div>
       <div className="site-footer__bottom">
         <span>© {new Date().getFullYear()} Avimapa</span>
-        <span>Memoria que nos une · futuro que construimos</span>
+        <span>{site.tagline}</span>
       </div>
     </footer>
   );

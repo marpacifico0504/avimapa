@@ -21,7 +21,9 @@ export function TimelineList({ moments }: TimelineListProps) {
               </div>
               <h3>{moment.title}</h3>
               <p>{moment.description}</p>
-              <span className="editorial-note">Contenido de referencia · validar</span>
+              {moment.isDraft ? (
+                <span className="editorial-note">Borrador · validar antes de publicar</span>
+              ) : null}
             </div>
             <MediaFrame {...moment.media} className="media-frame--timeline" />
           </article>

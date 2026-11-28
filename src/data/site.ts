@@ -1,9 +1,9 @@
 export const site = {
   name: "Avimapa",
-  tagline: "Memoria, comunidad y futuro.",
+  tagline: "Un asentamiento, una comunidad, muchas historias.",
   introduction:
-    "Un espacio para reconocer el camino recorrido, compartir lo que construimos y proyectar lo que viene.",
-  location: "Asentamiento humano · información por completar",
-  email: "",
-  socialUrl: "",
+    "Noticias, memoria y avances de Avimapa en un solo lugar. Un espacio construido para informar y reconocernos como comunidad.",
+  settlementDescription:
+    "Conoce los espacios, servicios y características que forman parte de Avimapa. Esta información se completa con datos confirmados por la comunidad.",
+  location: "Ubicación por completar",
 };

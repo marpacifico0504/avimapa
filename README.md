@@ -1,13 +1,22 @@
 # Avimapa
 
-Sitio comunitario estático construido con Next.js y TypeScript. Reúne la historia, las obras y los avances de Avimapa; los textos y medios actuales son referencias editables, no datos históricos confirmados.
+Sitio comunitario estático, construido con Next.js y TypeScript. Su diseño usa la paleta AVIMAPA: azul marino `#123B70`, azul océano `#0789CF`, naranja `#FF9417`, dorado arena `#E9AD59` y blanco `#FFFFFF`.
 
-## Requisitos
+Las páginas se compilan a HTML estático para publicar en GitHub Pages sin servidor ni base de datos. El contenido se mantiene en archivos TypeScript; no es un CMS visual, así que las actualizaciones se hacen en el código y se publican con Git.
 
-- Node.js 22 LTS o superior.
-- npm.
+## Secciones
+
+| Ruta | Contenido editable |
+| --- | --- |
+| `/` | Noticias, avisos y comunicados |
+| `/asentamiento/` | Espacios y servicios: colegio, parque, comisaría y otros |
+| `/historia/` | Línea de tiempo de la historia comunitaria |
+| `/obras/` | Seguimiento detallado de obras e iniciativas |
+| `/contacto/` | Redes sociales y canales oficiales |
 
 ## Desarrollo local
+
+Requiere Node.js 22 LTS o superior y npm.
 
 ```bash
 npm ci
@@ -21,35 +30,30 @@ npm run check
 npm run build
 ```
 
-El sitio exportado queda en `out/`. No necesita servidor, base de datos ni servicios de pago para publicarse como sitio estático.
+El sitio exportado queda en `out/`.
 
 ## Publicar en GitHub Pages
 
-1. Sube este proyecto a un repositorio de GitHub.
-2. En el repositorio, abre **Settings → Pages** y selecciona **GitHub Actions** como fuente.
-3. Usa la rama `main`. El flujo `.github/workflows/deploy.yml` compila y publica el sitio en cada cambio.
-4. La primera publicación puede tardar unos minutos; GitHub mostrará la URL en la misma sección de Pages.
+1. Sube el proyecto a un repositorio de GitHub.
+2. En **Settings → Pages**, selecciona **GitHub Actions** como fuente.
+3. Usa la rama `main`. El flujo `.github/workflows/deploy.yml` compila y publica cada cambio.
 
-La configuración genera HTML estático (`output: "export"` en `next.config.ts`) y ajusta automáticamente la ruta base al nombre del repositorio para GitHub Pages. Si el repositorio se llama `usuario.github.io` o se usa un dominio personalizado en la raíz, cambia `NEXT_PUBLIC_BASE_PATH` en el flujo de publicación a una cadena vacía.
+`next.config.ts` genera HTML estático y `NEXT_PUBLIC_BASE_PATH` ajusta los enlaces al nombre del repositorio. Si se usa un dominio personalizado en la raíz o un repositorio `usuario.github.io`, deja esa variable vacía en el flujo.
 
-Este sitio no usa funciones que requieran un servidor Next.js (API Routes, Server Actions ni optimización remota de imágenes). Todo contenido nuevo debe poder generarse durante la compilación.
+## Dónde editar el contenido
 
-## Dónde mantener el contenido
+- `src/data/pages.ts`: títulos e introducciones de cada página.
+- `src/data/news.ts`: noticias, avisos y comunicados de la página principal.
+- `src/data/site.ts`: descripción general y ubicación de Avimapa.
+- `src/data/places.ts`: espacios, servicios y características del asentamiento.
+- `src/data/timeline.ts`: hitos históricos, ordenados cronológicamente.
+- `src/data/projects.ts`: estado, etapas, avances y próximos pasos de las obras.
+- `src/data/contacts.ts`: redes, correo, teléfono y dirección.
+- `public/media/`: imágenes y videos; las rutas, tamaños y reemplazo de marcos están en `docs/mantenimiento.md`.
+- `src/app/globals.css`: colores y estilos visuales.
 
-- `src/data/site.ts`: nombre, presentación, ubicación y datos generales.
-- `src/data/timeline.ts`: momentos ordenados del más antiguo al más reciente.
-- `src/data/projects.ts`: obras, iniciativas, periodo y estado.
-- `src/components/`: piezas visuales reutilizables; evita duplicar encabezado, tarjetas o marcos.
-- `src/app/`: páginas. Añade una carpeta con `page.tsx` para una nueva ruta estática.
-- `public/media/`: fotografías, ilustraciones y videos de la comunidad.
-- `docs/mantenimiento.md`: guía paso a paso para actualizar la cronología, proyectos y medios.
+Los registros de ejemplo están marcados como borradores y las imágenes reales no están incluidas. Confirma la información con la comunidad antes de publicarla. En particular, agrega en `src/data/contacts.ts` solo URLs de redes oficiales ya verificadas.
 
-Los textos iniciales de la cronología y de las obras son marcadores editoriales. Confirma los hechos, las fechas, nombres y estados con la comunidad antes de publicar.
+## Privacidad
 
-## Agregar un momento a la historia
-
-Edita `src/data/timeline.ts` y añade un objeto con un `id` único, periodo, título, descripción y referencias al medio. Conserva la lista en orden cronológico ascendente. El componente de línea de tiempo se encarga de presentarlo; no es necesario modificar la página.
-
-## Licencia y privacidad
-
-Antes de subir una fotografía, grabación, nombre o dato de contacto, confirma que existe autorización para su publicación. No incluyas información personal sensible en los archivos del repositorio.
+Obtén autorización antes de publicar fotografías, grabaciones, nombres o datos personales. No incluyas información sensible en el repositorio.

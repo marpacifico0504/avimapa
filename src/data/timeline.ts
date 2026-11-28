@@ -6,6 +6,7 @@ export type TimelineMoment = {
   title: string;
   description: string;
   category: string;
+  isDraft: boolean;
   media: {
     label: string;
     location: string;
@@ -15,48 +16,36 @@ export type TimelineMoment = {
   };
 };
 
-// Reemplaza estos textos de referencia por relatos y fechas confirmados por la comunidad.
+// Añade momentos confirmados aquí, en orden cronológico.
 export const timeline: TimelineMoment[] = [
   {
-    id: "origen",
-    period: "Fecha por confirmar",
-    title: "El origen de nuestra historia",
+    id: "primeros-anos",
+    period: "Fecha por completar",
+    title: "Primeros años de la comunidad",
     description:
-      "Cuenta cómo nació Avimapa: las personas, necesidades y acuerdos que dieron inicio a la comunidad.",
-    category: "Memoria",
+      "Reemplaza este texto con el relato confirmado sobre el origen de Avimapa y las personas que lo hicieron posible.",
+    category: "Orígenes",
+    isDraft: true,
     media: {
       label: "Fotografía de los primeros años",
-      location: "public/media/historia/origen.jpg",
-      width: 1600,
-      height: 1200,
+      location: "public/media/historia/primeros-anos.jpg",
+      width: 1200,
+      height: 900,
     },
   },
   {
     id: "organizacion",
-    period: "Fecha por confirmar",
-    title: "Organización y vida comunitaria",
+    period: "Fecha por completar",
+    title: "Organización y crecimiento",
     description:
-      "Añade aquí un hito de organización, participación o encuentro que la comunidad quiera preservar.",
+      "Documenta aquí un hito de organización o crecimiento, con fechas y nombres revisados por la comunidad.",
     category: "Comunidad",
+    isDraft: true,
     media: {
-      label: "Registro de una reunión o actividad",
+      label: "Registro de una actividad comunitaria",
       location: "public/media/historia/organizacion.jpg",
-      width: 1600,
-      height: 1200,
-    },
-  },
-  {
-    id: "avances",
-    period: "Fecha por confirmar",
-    title: "Obras y nuevos avances",
-    description:
-      "Describe un avance importante, quiénes participaron y cómo contribuyó al bienestar común.",
-    category: "Progreso",
-    media: {
-      label: "Fotografía del avance o proyecto",
-      location: "public/media/historia/avances.jpg",
-      width: 1600,
-      height: 1200,
+      width: 1200,
+      height: 900,
     },
   },
 ];

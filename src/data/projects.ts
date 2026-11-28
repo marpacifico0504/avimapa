@@ -6,6 +6,12 @@ export type Project = {
   summary: string;
   status: string;
   period: string;
+  stage: string;
+  objective: string;
+  actions: string;
+  result: string;
+  nextStep: string;
+  isDraft: boolean;
   media: {
     label: string;
     location: string;
@@ -15,46 +21,44 @@ export type Project = {
   };
 };
 
-// Sustituye las tarjetas de referencia por obras y proyectos verificados.
+// Cada registro corresponde a una obra o avance y se muestra como ficha de seguimiento.
 export const projects: Project[] = [
   {
-    id: "espacios-comunes",
-    title: "Espacios para encontrarnos",
+    id: "obra-por-registrar",
+    title: "Obra por registrar",
     summary:
-      "Describe una obra o iniciativa comunitaria, su propósito y el impacto que busca generar.",
-    status: "Completar estado",
+      "Reemplaza esta ficha por una obra real y validada de Avimapa.",
+    status: "Borrador",
     period: "Periodo por confirmar",
+    stage: "Fase por completar",
+    objective: "Describe qué necesidad atiende o qué busca mejorar.",
+    actions: "Registra las actividades y quiénes participan.",
+    result: "Añade resultados verificables o el avance actual.",
+    nextStep: "Indica el siguiente paso y, si aplica, la fecha estimada.",
+    isDraft: true,
     media: {
-      label: "Imagen del espacio o de la obra",
-      location: "public/media/obras/espacios-comunes.jpg",
+      label: "Fotografía de la obra o el avance",
+      location: "public/media/obras/obra-por-registrar.jpg",
       width: 1500,
       height: 1000,
     },
   },
   {
-    id: "mejoras-comunitarias",
-    title: "Mejoras para la comunidad",
+    id: "proyecto-por-registrar",
+    title: "Proyecto comunitario por registrar",
     summary:
-      "Añade los avances, las personas participantes y los próximos pasos de este proyecto.",
-    status: "Completar estado",
+      "Añade otra iniciativa cuando haya información revisada para compartir.",
+    status: "Borrador",
     period: "Periodo por confirmar",
+    stage: "Fase por completar",
+    objective: "Resume el propósito del proyecto.",
+    actions: "Describe las tareas realizadas o planificadas.",
+    result: "Incluye logros, datos o dificultades documentadas.",
+    nextStep: "Explica qué sigue para completar o mantener el proyecto.",
+    isDraft: true,
     media: {
-      label: "Fotografía del proyecto en progreso",
-      location: "public/media/obras/mejoras-comunitarias.jpg",
-      width: 1500,
-      height: 1000,
-    },
-  },
-  {
-    id: "proximo-proyecto",
-    title: "Lo que viene",
-    summary:
-      "Presenta una prioridad o idea futura, indicando claramente si está propuesta o confirmada.",
-    status: "Idea por validar",
-    period: "Próximamente",
-    media: {
-      label: "Imagen de referencia del proyecto",
-      location: "public/media/obras/proximo-proyecto.jpg",
+      label: "Imagen del proyecto comunitario",
+      location: "public/media/obras/proyecto-por-registrar.jpg",
       width: 1500,
       height: 1000,
     },
