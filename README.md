@@ -46,7 +46,7 @@ El sitio exportado queda en `out/`.
 - `src/data/news.ts`: noticias, avisos y comunicados de la página principal.
 - `src/data/site.ts`: descripción general y ubicación de Avimapa.
 - `src/data/places.ts`: espacios, servicios y características del asentamiento.
-- `src/data/timeline.ts`: hitos históricos, ordenados cronológicamente.
+- `src/data/timeline.ts`: hitos históricos, del más reciente al más antiguo.
 - `src/data/projects.ts`: estado, etapas, avances y próximos pasos de las obras.
 - `src/data/contacts.ts`: redes, correo, teléfono y dirección.
 - `public/media/`: imágenes y videos; las rutas, tamaños y reemplazo de marcos están en `docs/mantenimiento.md`.

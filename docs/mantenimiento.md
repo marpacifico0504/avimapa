@@ -22,7 +22,7 @@ El texto general y la ubicación se editan en `src/data/site.ts`.
 
 ## Página de historia
 
-Edita `src/data/timeline.ts` y añade hitos a `timeline`. Cada `id` debe ser único. Mantén los momentos del más antiguo al más reciente y escribe `period`, título, descripción y categoría. Marca `isDraft: false` solo después de validar los datos con la comunidad. Una fecha desconocida debe indicarse como pendiente, no estimarse.
+Edita `src/data/timeline.ts` y añade hitos a `timeline`. Cada `id` debe ser único. Mantén los momentos del más reciente al más antiguo y escribe `period`, título, descripción y categoría. Marca `isDraft: false` solo después de validar los datos con la comunidad. Una fecha desconocida debe indicarse como pendiente, no estimarse.
 
 ## Página de obras y progreso
 
