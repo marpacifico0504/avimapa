@@ -19,37 +19,7 @@ export type TimelineMoment = {
 // Añade momentos confirmados aquí, en orden cronológico.
 export const timeline: TimelineMoment[] = [
   {
-    id: "primeros-anos",
-    period: "15/07/2026",
-    title: "Primera piedra de las pistas y veredas",
-    description:
-      "Gracias al trabajo, la perseverancia y las gestiones impulsadas por la actual Junta Directiva del Asentamiento Humano Avimapa, hoy damos un importante paso hacia el desarrollo de nuestra comunidad: la colocación de la primera piedra de la esperada obra de pistas y veredas, en nuestro distrito de Ventanilla.",
-    category: "Comunidad",
-    isDraft: false,
-    media: {
-      label: "Registro de la colocación de la primera piedra",
-      location: "public/media/historia/primera-piedra-pistas-veredas.jpeg",
-      width: 1200,
-      height: 900,
-    },
-  },
-  {
-    id: "organizacion",
-    period: "19/05/2023",
-    title: "Primera piedra de la losa de la cancha",
-    description:
-      "Este logro también refleja el esfuerzo, la perseverancia y el compromiso de la **Junta Vecinal de AVIMAPA**, que viene trabajando de manera organizada, realizando gestiones y tocando puertas ante las autoridades e instituciones correspondientes para impulsar proyectos y atender las principales necesidades de nuestra comunidad.",
-    category: "Comunidad",
-    isDraft: false,
-    media: {
-      label: "Registro de la colocación de la primera piedra",
-      location: "public/media/historia/primer-piedra-losa.jpg",
-      width: 1200,
-      height: 900,
-    },
-  },
-  {
-    id: "primeros-anos",
+    id: "origen-comunidad",
     period: "Fecha por completar",
     title: "Primeros años de la comunidad",
     description:
@@ -64,7 +34,7 @@ export const timeline: TimelineMoment[] = [
     },
   },
   {
-    id: "organizacion",
+    id: "organizacion-crecimiento",
     period: "Fecha por completar",
     title: "Organización y crecimiento",
     description:
@@ -76,6 +46,46 @@ export const timeline: TimelineMoment[] = [
       location: "public/media/historia/organizacion.jpg",
       width: 1200,
       height: 900,
+    },
+  },
+  {
+    id: "losa-cancha-2023",
+    period: "19/05/2023",
+    title: "Primera piedra de la losa de la cancha",
+    description:
+      "Este logro también refleja el esfuerzo, la perseverancia y el compromiso de la **Junta Vecinal de AVIMAPA**, que viene trabajando de manera organizada, realizando gestiones y tocando puertas ante las autoridades e instituciones correspondientes para impulsar proyectos y atender las principales necesidades de nuestra comunidad.",
+    category: "Comunidad",
+    isDraft: false,
+    media: {
+      label: "Registro de la colocación de la primera piedra",
+      location: "public/media/historia/primer-piedra-losa.jpg",
+      width: 1200,
+      height: 900,
+      asset: {
+        kind: "image",
+        src: "/media/historia/primer-piedra-losa.jpg",
+        alt: "Colocación de la primera piedra de la losa de la cancha",
+      },
+    },
+  },
+  {
+    id: "pistas-veredas-2026",
+    period: "15/07/2026",
+    title: "Primera piedra de las pistas y veredas",
+    description:
+      "Gracias al trabajo, la perseverancia y las gestiones impulsadas por la actual Junta Directiva del Asentamiento Humano Avimapa, hoy damos un importante paso hacia el desarrollo de nuestra comunidad: la colocación de la primera piedra de la esperada obra de pistas y veredas, en nuestro distrito de Ventanilla.",
+    category: "Comunidad",
+    isDraft: false,
+    media: {
+      label: "Registro de la colocación de la primera piedra",
+      location: "public/media/historia/primera-piedra-pistas-veredas.jpeg",
+      width: 1200,
+      height: 900,
+      asset: {
+        kind: "image",
+        src: "/media/historia/primera-piedra-pistas-veredas.jpeg",
+        alt: "Colocación de la primera piedra de las pistas y veredas de Avimapa",
+      },
     },
   },
 ];
