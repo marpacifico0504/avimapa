@@ -39,10 +39,16 @@ export default function HomePage() {
               width={1600}
               height={900}
               className="media-frame--hero"
+              priority
+              asset={{
+                kind: "image",
+                src: "/media/comunidad/portada.png",
+                alt: "Vista panorámica del asentamiento humano Avimapa",
+              }}
             />
             <div className="home-intro__caption">
               <span>AVIMAPA</span>
-              <span>FOTOGRAFÍA POR INCORPORAR</span>
+              <span>VISTA DEL ASENTAMIENTO</span>
             </div>
           </div>
         </div>
